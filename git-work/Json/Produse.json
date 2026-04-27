@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nume": "Pachet Bronze",
+    "categorie": "Depuneri",
+    "pret": 100,
+    "moneda": "MDL",
+    "bonus": "10% bonus",
+    "descriere": "Pachetul de start ideal pentru jucătorii noi. Include 10% bonus pe depunere și 20 free spins.",
+    "freeSpins": 20,
+    "icon": "🥉",
+    "disponibil": true
+  },
+  {
+    "id": 2,
+    "nume": "Pachet Silver",
+    "categorie": "Depuneri",
+    "pret": 300,
+    "moneda": "MDL",
+    "bonus": "25% bonus",
+    "descriere": "Pachet intermediar cu bonus crescut și acces la turnee săptămânale. Include 50 free spins.",
+    "freeSpins": 50,
+    "icon": "🥈",
+    "disponibil": true
+  },
+  {
+    "id": 3,
+    "nume": "Pachet Gold",
+    "categorie": "Depuneri",
+    "pret": 500,
+    "moneda": "MDL",
+    "bonus": "50% bonus",
+    "descriere": "Cel mai popular pachet! Bonus generos, 100 free spins și acces la masa VIP de Blackjack.",
+    "freeSpins": 100,
+    "icon": "🥇",
+    "disponibil": true
+  },
+  {
+    "id": 4,
+    "nume": "Pachet Platinum",
+    "categorie": "VIP",
+    "pret": 1000,
+    "moneda": "MDL",
+    "bonus": "75% bonus",
+    "descriere": "Experiență VIP completă. Manager personal, cashback 10%, 200 free spins și invitații la turnee exclusive.",
+    "freeSpins": 200,
+    "icon": "💎",
+    "disponibil": true
+  },
+  {
+    "id": 5,
+    "nume": "Pachet Diamond",
+    "categorie": "VIP",
+    "pret": 2500,
+    "moneda": "MDL",
+    "bonus": "100% bonus",
+    "descriere": "Pachetul suprem pentru jucătorii serioși. Bonus 100%, 500 free spins, cashback 15% și acces nelimitat VIP.",
+    "freeSpins": 500,
+    "icon": "👑",
+    "disponibil": true
+  },
+  {
+    "id": 6,
+    "nume": "Free Spins Pack",
+    "categorie": "Sloturi",
+    "pret": 50,
+    "moneda": "MDL",
+    "bonus": "30 Free Spins",
+    "descriere": "30 de rotiri gratuite pe cele mai populare sloturi: Burning Hot, Gates of Olympus și Sweet Bonanza.",
+    "freeSpins": 30,
+    "icon": "🎰",
+    "disponibil": true
+  },
+  {
+    "id": 7,
+    "nume": "Turbo Poker Pack",
+    "categorie": "Poker",
+    "pret": 200,
+    "moneda": "MDL",
+    "bonus": "Chips bonus",
+    "descriere": "Fiș bonus pentru mesele de Poker Texas Hold'em și Casino Hold'em. Valabil 7 zile.",
+    "freeSpins": 0,
+    "icon": "♠️",
+    "disponibil": true
+  },
+  {
+    "id": 8,
+    "nume": "Sport Bonus",
+    "categorie": "Pariuri",
+    "pret": 150,
+    "moneda": "MDL",
+    "bonus": "20% bonus pariuri",
+    "descriere": "Bonus dedicat pariurilor sportive. 20% extra pe primul pariu plasat pe fotbal sau tenis.",
+    "freeSpins": 0,
+    "icon": "⚽",
+    "disponibil": false
+  }
+]

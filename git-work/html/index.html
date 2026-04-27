@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIKA Casino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* Stiluri doar pentru Hero (pagina Acasa) */
+      .hero {
+      position: relative;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 60% 40%, #1A1408 0%, var(--bg) 70%);
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+        repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 4rem 2rem; animation: fadeUp 0.9s ease both; }
+    .hero-badge { display: inline-block; border: 1px solid var(--gold-dim); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 18px; border-radius: 100px; margin-bottom: 1.8rem; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; line-height: 1; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 3.5rem; justify-content: center; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); display: block; }
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .floating-cards { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); opacity: 0.25; font-size: 7rem; animation: float 6s ease-in-out infinite; }
+
+
+  </style>
+</head>
+<body>
+
+<audio id="bg-music" src="../../assets/audio/jazz.mp3" loop></audio>
+
+  <script>
+    document.addEventListener('click', function() {
+      document.getElementById('bg-music').play();
+    }, { once: true });
+  </script> 
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    PIKA Casino
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')"    id="nav-home"    class="active">Acasă</a>
+    <a onclick="showPage('masa')"    id="nav-masa">Jocuri Masă</a>
+    <a onclick="showPage('sloturi')" id="nav-sloturi">Sloturi</a>
+    <a onclick="showPage('sport')"   id="nav-sport">Pariuri Sport</a>
+    <a onclick="showPage('promotii')" id="nav-promotii">Promoții</a>
+    <a onclick="showPage('produse')" id="nav-produse">Pachete</a>
+
+    <!-- Nelogat -->
+    <div id="nav-nelogat" style="display:flex;gap:0.2rem;align-items:center">
+      <a onclick="showPage('login')" id="nav-login">Login</a>
+      <a onclick="showPage('register')" class="nav-cta" id="nav-register">Înregistrare</a>
+    </div>
+
+    <!-- Logat -->
+    <div id="nav-logat" style="display:none" class="nav-user">
+      <span class="nav-username" id="nav-username-text">👤</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <strong id="toast-title"></strong>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ACASA -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="floating-cards">♠ ♥</div>
+    <div class="hero-content">
+      <span class="hero-badge">✦ Cazino Premium Moldova ✦</span>
+      <h1>PIKA<br><span>Casino</span></h1>
+      <p class="hero-sub">Unde adrenalina întâlnește eleganța. Jocuri de masă, sloturi premium și pariuri sportive.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showPage('masa')">Joacă Acum</button>
+        <button class="btn-outline" onclick="showPage('register')">Înregistrează-te</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Jocuri Sloturi</span></div>
+        <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Support Live</span></div>
+        <div class="stat-item"><span class="stat-num">50k+</span><span class="stat-label">Jucători Activi</span></div>
+        <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">RTP Mediu</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">✦ Categorii Principale ✦</span>
+        <h2>Alege-ți Jocul</h2>
+        <p>De la clasicele jocuri de masă la cele mai noi sloturi — avem totul pentru tine.</p>
+      </div>
+      <div class="games-grid">
+        <div class="game-card" onclick="showPage('masa')">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#0D2137,#0A0A0B)">
+            <img src="../../assets/imagini/Cărți.png" style="height:150px">
+          </div>
+          <div class="game-body">
+            <div class="game-title">Jocuri de Masă</div>
+            <div class="game-desc">Belot, Blackjack, Poker, Ruletă, Baccarat și multe altele cu dealeri live.</div>
+            <span class="game-badge hot">🔥 Popular</span>
+          </div>
+        </div>
+        <div class="game-card" onclick="showPage('sloturi')">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#2D0D0D,#0A0A0B)">
+            <img src="../../assets/imagini/Slot.png" style="height:150px">
+          </div>
+          <div class="game-body">
+            <div class="game-title">Aparate Sloturi</div>
+            <div class="game-desc">Peste 500 de sloturi cu jackpoturi progresive, free spins și grafică HD.</div>
+            <span class="game-badge new">✨ Nou</span>
+          </div>
+        </div>
+        <div class="game-card" onclick="showPage('sport')">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#0D2D0D,#0A0A0B)">
+            <img src="../../assets/imagini/Socer.png" style="height:150px">
+          </div>
+          <div class="game-body">
+            <div class="game-title">Pariuri Sportive</div>
+            <div class="game-desc">Pariuri live și prematch pe fotbal, tenis, baschet, F1 și altele.</div>
+            <span class="game-badge">⚡ Live</span>
+          </div>
+        </div>
+        <div class="game-card" onclick="showPage('promotii')">
+          <div class="game-thumb" style="background:linear-gradient(135deg,#1A1408,#0A0A0B)">
+            <img src="../../assets/imagini/Cadou.png" style="height:150px">
+          </div>
+          <div class="game-body">
+            <div class="game-title">Promoții</div>
+            <div class="game-desc">Bonusuri exclusive, free spins, cashback și turnee cu premii mari.</div>
+            <span class="game-badge" style="border-color:#c9a84c;color:#c9a84c">🎁 Oferte</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="featured-banner">
+        <div>
+          <h3>Jackpot <span>Progresiv</span></h3>
+          <p>Câștigul crește în fiecare secundă. Tu poți fi următorul câștigător!</p>
+        </div>
+        <div>
+          <div class="jackpot-label">JACKPOT CURENT</div>
+          <div class="jackpot-counter" id="jackpot">247,832 MDL</div>
+        </div>
+        <button class="btn-gold" onclick="showPage('sloturi')">Joacă pentru Jackpot</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JOCURI DE MASA -->
+<div class="page" id="page-masa">
+  <div class="page-hero"><h1>Jocuri de <span>Masă</span></h1><p>Experiența autentică de cazino — clasic și sofisticat</p></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="games-grid">
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#1A0A3A,#0A0A0B);font-size:4rem"><img src="../../assets/imagini/Cărți.png" style="height:150px"></div><div class="game-body"><div class="game-title">Belot</div><div class="game-desc">Clasicul joc moldovenesc de cărți. Joacă cu 32 de cărți în echipe și strânge puncte.</div><span class="game-badge hot">🔥 Favorit Moldova</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Belot','Se caută parteneri...')">Joacă Belot</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#0A1A0A,#0A0A0B)"><img src="../../assets/imagini/BlackJack.png" style="height:150px"></div><div class="game-body"><div class="game-title">Blackjack</div><div class="game-desc">Ajunge la 21 fără să depășești. Strategie pură împotriva dealerului.</div><span class="game-badge">RTP 99.5%</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Blackjack','Masa VIP te așteaptă!')">Joacă Blackjack</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#1A0A0A,#0A0A0B)"><img src="../../assets/imagini/Texas.png" style="height:150px"></div><div class="game-body"><div class="game-title">Poker Texas Hold'em</div><div class="game-desc">Cel mai popular joc de poker. Turnee zilnice cu mize de la 1 MDL.</div><span class="game-badge hot">🔥 Turnee Zilnice</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Poker','Baftă!')">Joacă Poker</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#0A1A2A,#0A0A0B)"><img src="../../assets/imagini/ruleta.png" style="height:100px"></div><div class="game-body"><div class="game-title">Ruletă Europeană</div><div class="game-desc">Ruletă cu un singur zero. Pariază pe numere, culori sau coloane.</div><span class="game-badge">RTP 97.3%</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Ruletă','Plasează pariurile!')">Joacă Ruletă</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#1A1A0A,#0A0A0B)"><img src="../../assets/imagini/Baccarat.png" style="height:170px"></div><div class="game-body"><div class="game-title">Baccarat</div><div class="game-desc">Jocul preferat al elitei. Pariază pe Banker sau Player.</div><span class="game-badge">💎 VIP</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Baccarat','Bun venit la masa VIP!')">Joacă Baccarat</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#1A0A1A,#0A0A0B)"><img src="../../assets/imagini/Oasis.png" style="height:150px"></div><div class="game-body"><div class="game-title">Poker Oasis</div><div class="game-desc">Poker împotriva cazinoului. Câștigă cu o mână mai bună decât a dealerului.</div><span class="game-badge new">✨ Nou</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Oasis Poker','Pregătit!')">Joacă Oasis Poker</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#0A2A1A,#0A0A0B);font-size:4rem"><img src="../../assets/imagini/Șeptică.png" style="height:150px"></div><div class="game-body"><div class="game-title">Șeptică</div><div class="game-desc">Clasicul joc moldovenesc pentru 2-4 jucători. Simplu și rapid.</div><span class="game-badge hot">🇷🇴 Tradițional</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Șeptică','Căutăm jucători...')">Joacă Șeptică</button></div></div>
+        <div class="game-card"><div class="game-thumb" style="background:linear-gradient(135deg,#2A1A0A,#0A0A0B)"><img src="../../assets/imagini/Hold'em.png" style="height:150px"></div><div class="game-body"><div class="game-title">Casino Hold'em</div><div class="game-desc">Versiunea de cazino a Texas Hold'em — câștigă cu o mână mai bună.</div><span class="game-badge">RTP 97.8%</span><br><br><button class="btn-gold" style="width:100%;padding:9px" onclick="showToast('Casino Hold\'em','Masă disponibilă!')">Joacă Casino Hold'em</button></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SLOTURI -->
+<div class="page" id="page-sloturi">
+  <div class="page-hero"><h1>Aparate <span>Sloturi</span></h1><p>Peste 500 de sloturi cu jackpoturi care îți schimbă viața</p></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="featured-banner">
+        <div><h3>Jackpot <span>Mega PIKA</span></h3><p>Joacă oricare slot marcat ⭐ pentru a intra în cursă.</p></div>
+        <div><div class="jackpot-label">JACKPOT LIVE</div><div class="jackpot-counter" id="jackpot2">247,832 MDL</div></div>
+      </div>
+      <div class="section-header" style="text-align:left;margin-bottom:1.2rem"><span class="section-tag">🔥 Sloturi Populare</span></div>
+      <div class="slots-grid">
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#1A0A0A,#2A1010)"><img src="../../assets/imagini/01.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Burning Hot ⭐</div><div class="slot-rtp">RTP: <span>96.4%</span> | Jackpot Progresiv</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Burning Hot','Baftă la rotiri!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#0A1A0A,#101A10)"><img src="../../assets/imagini/02.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Shining Crown ⭐</div><div class="slot-rtp">RTP: <span>95.8%</span> | Jackpot Progresiv</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Shining Crown','Start!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#1A1A0A,#2A2A10)"><img src="../../assets/imagini/03.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Book of Dead</div><div class="slot-rtp">RTP: <span>96.2%</span> | 10 Free Spins</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Book of Dead','10 Free Spins!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#0A0A2A,#10102A)"><img src="../../assets/imagini/04.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Gates of Olympus ⭐</div><div class="slot-rtp">RTP: <span>96.5%</span> | x500 Max Win</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Gates of Olympus','Zeus te cheamă!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#2A0A1A,#2A1020)"><img src="../../assets/imagini/05.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Sweet Bonanza</div><div class="slot-rtp">RTP: <span>96.5%</span> | Tumble Feature</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Sweet Bonanza','Joacă!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#1A0A2A,#200A30)"><img src="../../assets/imagini/06.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Wolf Gold ⭐</div><div class="slot-rtp">RTP: <span>96.0%</span> | 3 Jackpoturi</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Wolf Gold','Jackpot în vedere!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#0A2A0A,#102A10)"><img src="../../assets/imagini/07.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Lucky Clover</div><div class="slot-rtp">RTP: <span>95.5%</span> | Free Spins</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Lucky Clover','Noroc!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#2A2A0A,#30300A)"><img src="../../assets/imagini/08.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Mega Fortune ⭐</div><div class="slot-rtp">RTP: <span>96.6%</span> | Jackpot Mega</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Mega Fortune','Jackpot!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#0A1A2A,#0A1A30)"><img src="../../assets/imagini/09.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Starburst</div><div class="slot-rtp">RTP: <span>96.1%</span> | Wild Expanding</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Starburst','Start!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#2A1A0A,#301A0A)"><img src="../../assets/imagini/10.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Safari Gold</div><div class="slot-rtp">RTP: <span>97.0%</span> | Bonus Round</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Safari Gold','Aventura începe!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#1A2A0A,#1A2A10)"><img src="../../assets/imagini/11.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Dragon's Fortune ⭐</div><div class="slot-rtp">RTP: <span>96.8%</span> | x1000 Max Win</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Dragon\'s Fortune','Dragonul aduce avere!')">▶ Joacă</button></div></div>
+        <div class="slot-card"><div class="slot-thumb" style="background:linear-gradient(135deg,#0A2A2A,#0A2A2A)"><img src="../../assets/imagini/12.png" style="height:80px"></div><div class="slot-info"><div class="slot-name">Gold Trophy 2</div><div class="slot-rtp">RTP: <span>95.2%</span> | Multiplier x10</div></div><div class="slot-play-overlay"><button class="play-btn" onclick="showToast('Gold Trophy 2','Trofeu de aur!')">▶ Joacă</button></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SPORT -->
+<div class="page" id="page-sport">
+  <div class="page-hero"><h1>Pariuri <span>Sportive</span></h1><p>Cele mai bune cote pe toate sporturile majore</p></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="sport-tabs">
+        <button class="sport-tab active" onclick="filterSport(this,'fotbal')">⚽ Fotbal</button>
+        <button class="sport-tab" onclick="filterSport(this,'tenis')">🎾 Tenis</button>
+        <button class="sport-tab" onclick="filterSport(this,'baschet')">🏀 Baschet</button>
+        <button class="sport-tab" onclick="filterSport(this,'hochei')">🏒 Hochei</button>
+        <button class="sport-tab" onclick="filterSport(this,'formula1')">🏎 Formula 1</button>
+        <button class="sport-tab" onclick="filterSport(this,'box')">🥊 Box / MMA</button>
+      </div>
+      <div class="match-list" id="match-list"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- PROMOTII -->
+<div class="page" id="page-promotii">
+  <div class="page-hero"><h1>Promoții <span>& Bonusuri</span></h1><p>Oferte exclusive pentru jucătorii PIKA Casino</p></div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="promo-grid">
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">🎁</span>
+            <div class="promo-amount">500 MDL</div>
+            <div class="promo-name">Bonus Bun Venit</div>
+          </div>
+          <div class="promo-body">
+            <p>Primești 100% bonus pe prima depunere, până la 500 MDL. Depozit minim 50 MDL, rulaj 30x.</p>
+            <button class="promo-cta" onclick="showToast('Bonus Activat!','500 MDL bonus a fost adăugat în contul tău!')">Activează Bonus</button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">🎰</span>
+            <div class="promo-amount">100 Rotiri</div>
+            <div class="promo-name">Free Spins Zilnice</div>
+          </div>
+          <div class="promo-body">
+            <p>Primești 100 rotiri gratuite pe slotul zilei. Disponibil pentru depozite de minim 30 MDL.</p>
+            <button class="promo-cta" onclick="showToast('Free Spins!','100 rotiri gratuite adăugate pe Burning Hot!')">Ia Free Spins</button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">💸</span>
+            <div class="promo-amount">15% Cashback</div>
+            <div class="promo-name">Cashback Săptămânal</div>
+          </div>
+          <div class="promo-body">
+            <p>Recuperează 15% din pierderile săptămânii. Se acordă automat în fiecare luni, fără rulaj.</p>
+            <button class="promo-cta" onclick="showToast('Cashback','Cashback-ul tău este calculat și acordat în fiecare luni!')">Activează</button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">💎</span>
+            <div class="promo-amount">Program VIP</div>
+            <div class="promo-name">Recompense Exclusive</div>
+          </div>
+          <div class="promo-body">
+            <p>5 niveluri VIP cu cashback crescut, manager personal, limite mai mari și invitații la evenimente.</p>
+            <button class="promo-cta" onclick="showToast('VIP','Contactează suportul pentru a afla mai multe!')">Vezi Niveluri VIP</button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">🏆</span>
+            <div class="promo-amount">Turnee</div>
+            <div class="promo-name">Turnee Zilnice & Săptămânale</div>
+          </div>
+          <div class="promo-body">
+            <p>Intră în competiție cu alți jucători la sloturi și poker. Fonduri de premiere de până la 50.000 MDL.</p>
+            <button class="promo-cta" onclick="showToast('Turnee','Te-ai înscris la turneul de azi! Baftă!')">Înscrie-te Acum</button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <div class="promo-header">
+            <span class="promo-icon">👫</span>
+            <div class="promo-amount">200 MDL</div>
+            <div class="promo-name">Bonus Referral</div>
+          </div>
+          <div class="promo-body">
+            <p>Invită un prieten și primești 200 MDL bonus când acesta face prima depunere de minim 100 MDL.</p>
+            <button class="promo-cta" onclick="showToast('Link copiat!','Link-ul tău de referral a fost copiat!')">Copiază Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PACHETE -->
+<div class="page" id="page-produse">
+  <div class="page-hero">
+    <h1>Pachete & <span>Oferte</span></h1>
+    <p>Alege pachetul potrivit și începe să câștigi</p>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div id="produse-filters" style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2rem;justify-content:center"></div>
+      <div id="produse-grid" class="promo-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- REGISTER -->
+<div class="page" id="page-register">
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <h2>Creează <span>Cont</span></h2>
+      <p class="auth-sub">Completează formularul pentru a te înregistra</p>
+      <div class="mesaj-general" id="reg-mesaj"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Nume</label><input type="text" id="reg-nume" placeholder="Popescu"><span class="eroare" id="err-nume">Introduceți numele</span></div>
+        <div class="form-group"><label>Prenume</label><input type="text" id="reg-prenume" placeholder="Ion"><span class="eroare" id="err-prenume">Introduceți prenumele</span></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="ion@email.com"><span class="eroare" id="err-email">Email invalid (trebuie să conțină @ și .)</span></div>
+      <div class="form-group"><label>Telefon</label><input type="text" id="reg-telefon" placeholder="069123456"><span class="eroare" id="err-telefon">Telefonul trebuie să conțină doar cifre</span></div>
+      <div class="form-group"><label>Parolă</label><input type="password" id="reg-parola" placeholder="Minim 8 caractere"><span class="eroare" id="err-parola">Parola trebuie să aibă minim 8 caractere</span></div>
+      <div class="form-group"><label>Confirmă Parola</label><input type="password" id="reg-confirma" placeholder="Repetă parola"><span class="eroare" id="err-confirma">Parolele nu coincid</span></div>
+      <br>
+      <button class="form-submit" onclick="inregistrare()">Creează Cont →</button>
+      <div class="auth-link">Ai deja cont? <a onclick="showPage('login')">Autentifică-te</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login">
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <h2>Bun <span>Venit</span></h2>
+      <p class="auth-sub">Intră în contul tău PIKA Casino</p>
+      <div class="mesaj-general" id="login-mesaj"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="ion@email.com"><span class="eroare" id="err-login-email">Introduceți emailul</span></div>
+      <div class="form-group"><label>Parolă</label><input type="password" id="login-parola" placeholder="Parola ta"><span class="eroare" id="err-login-parola">Introduceți parola</span></div>
+      <br>
+      <button class="form-submit" onclick="autentificare()">Intră în Cont →</button>
+      <div class="auth-link">Nu ai cont? <a onclick="showPage('register')">Înregistrează-te</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">PIKA Casino</div>
+        <p>Cazino online licențiat ANRCETI în Moldova. Joacă responsabil și bucură-te de experiența premium.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jocuri</h4>
+        <a onclick="showPage('masa')">Jocuri de Masă</a>
+        <a onclick="showPage('sloturi')">Sloturi</a>
+        <a onclick="showPage('sport')">Pariuri Sport</a>
+        <a onclick="showPage('promotii')">Promoții</a>
+        <a onclick="showPage('produse')">Pachete</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cont</h4>
+        <a onclick="showPage('register')">Înregistrare</a>
+        <a onclick="showPage('login')">Login</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ajutor</h4>
+        <a onclick="showToast('Contact','Suntem disponibili 24/7!')">Contact</a>
+        <a onclick="showToast('Termeni','Termeni și condiții...')">Termeni și Condiții</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PIKA Casino. Licență Nr. MD-CAZ-2024-0042</p>
+      <div class="footer-badges">
+        <span class="footer-badge">🔒 SSL</span>
+        <span class="footer-badge">✅ ANRCETI</span>
+        <span class="footer-badge">18+</span>
+        <span class="footer-badge">⚠️ Joc Responsabil</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/auth.js"></script>
+
+</body>
+</html>
